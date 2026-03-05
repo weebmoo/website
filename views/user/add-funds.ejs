@@ -1,0 +1,13 @@
+<%- include('../partials/header', { title: 'Add Funds' }) %>
+<form method="post" class="card card-body bg-black border-secondary mx-auto" style="max-width:480px">
+  <h4>Add Funds</h4>
+  <input class="form-control mb-2" name="amount" type="number" min="1" step="0.01" placeholder="Amount USD" required />
+  <select class="form-select mb-2" name="method">
+    <option value="paypal">PayPal</option>
+    <option value="crypto">Cryptocurrency</option>
+    <option value="manual">Manual/Bank</option>
+  </select>
+  <button class="btn btn-primary">Create Deposit Request</button>
+  <p class="small text-secondary mt-2">Connect your payment gateway webhook to mark payments paid and auto-credit balances.</p>
+</form>
+<%- include('../partials/footer') %>

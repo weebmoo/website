@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Manage Services' }) %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4>Services / Markup</h4>
+  <form method="post" action="/admin/services/sync"><button class="btn btn-primary">Sync from API</button></form>
+</div>
+<div class="card bg-black border-secondary"><div class="card-body">
+<table class="table table-dark table-sm"><thead><tr><th>Name</th><th>Provider Price</th><th>Selling Price</th><th>Min/Max</th><th>Save</th></tr></thead><tbody>
+<% services.forEach(s => { %>
+<tr><td><%= s.name %></td><td>$<%= s.provider_rate %></td><td><form class="d-flex" method="post" action="/admin/services/<%= s.id %>/price"><input class="form-control form-control-sm me-1" name="selling_price" value="<%= s.selling_price %>" /></td><td><%= s.min_quantity %>/<%= s.max_quantity %></td><td><button class="btn btn-sm btn-primary">Update</button></form></td></tr>
+<% }) %>
+</tbody></table></div></div>
+<%- include('../partials/footer') %>

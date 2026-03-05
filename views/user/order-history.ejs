@@ -1,0 +1,7 @@
+<%- include('../partials/header', { title: 'Order History' }) %>
+<div class="card bg-black border-secondary"><div class="card-body">
+<h4>Order History</h4>
+<table class="table table-dark table-sm"><thead><tr><th>#</th><th>Service</th><th>Link</th><th>Qty</th><th>Price</th><th>Status</th><th>Date</th></tr></thead><tbody>
+<% orders.forEach(o => { %><tr><td><%= o.id %></td><td><%= o.service_name %></td><td class="small"><%= o.link %></td><td><%= o.quantity %></td><td>$<%= o.price %></td><td><%= o.status %></td><td><%= o.created_at.toISOString().slice(0,10) %></td></tr><% }) %>
+</tbody></table></div></div>
+<%- include('../partials/footer') %>

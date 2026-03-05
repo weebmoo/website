@@ -1,0 +1,11 @@
+<%- include('../partials/header', { title: 'New Order' }) %>
+<form method="post" action="/orders" class="card card-body bg-black border-secondary">
+  <h4>Place New Order</h4>
+  <select class="form-select mb-2" name="service_id" required>
+    <% services.forEach(s => { %><option value="<%= s.id %>"><%= s.name %> | $<%= s.selling_price %>/1000 | min <%= s.min_quantity %> max <%= s.max_quantity %></option><% }) %>
+  </select>
+  <input class="form-control mb-2" name="link" placeholder="https://target-link.com/post" required />
+  <input class="form-control mb-2" type="number" name="quantity" placeholder="Quantity" required />
+  <button class="btn btn-primary">Submit Order</button>
+</form>
+<%- include('../partials/footer') %>

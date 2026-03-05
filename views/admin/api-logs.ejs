@@ -1,0 +1,7 @@
+<%- include('../partials/header', { title: 'API Logs' }) %>
+<div class="card bg-black border-secondary"><div class="card-body">
+<h4>Provider API Logs</h4>
+<table class="table table-dark table-sm"><thead><tr><th>Time</th><th>Status</th><th>Endpoint</th><th>Request</th><th>Response</th></tr></thead><tbody>
+<% logs.forEach(log => { %><tr><td><%= log.created_at.toISOString() %></td><td><%= log.status %></td><td class="small"><%= log.endpoint %></td><td class="small"><%= JSON.stringify(log.request_body) %></td><td class="small"><%= JSON.stringify(log.response_body) %></td></tr><% }) %>
+</tbody></table></div></div>
+<%- include('../partials/footer') %>

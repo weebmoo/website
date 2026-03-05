@@ -1,0 +1,8 @@
+<%- include('../partials/header', { title: 'Services' }) %>
+<div class="card bg-black border-secondary"><div class="card-body">
+<h4>Available Services</h4>
+<table class="table table-dark table-hover table-sm"><thead><tr><th>Category</th><th>Name</th><th>Price/1000</th><th>Min</th><th>Max</th></tr></thead><tbody>
+<% services.forEach(s => { %><tr><td><%= s.category %></td><td><%= s.name %></td><td>$<%= s.selling_price %></td><td><%= s.min_quantity %></td><td><%= s.max_quantity %></td></tr><% }) %>
+</tbody></table>
+</div></div>
+<%- include('../partials/footer') %>

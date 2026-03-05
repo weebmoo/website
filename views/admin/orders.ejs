@@ -1,0 +1,7 @@
+<%- include('../partials/header', { title: 'Manage Orders' }) %>
+<div class="card bg-black border-secondary"><div class="card-body">
+<h4>All Orders</h4>
+<table class="table table-dark table-sm"><thead><tr><th>ID</th><th>User</th><th>Service</th><th>Qty</th><th>Status</th><th>Action</th></tr></thead><tbody>
+<% orders.forEach(o => { %><tr><td><%= o.id %></td><td><%= o.email %></td><td><%= o.service_name %></td><td><%= o.quantity %></td><td><%= o.status %></td><td><form method="post" action="/admin/orders/<%= o.id %>/cancel"><button class="btn btn-sm btn-danger">Cancel</button></form></td></tr><% }) %>
+</tbody></table></div></div>
+<%- include('../partials/footer') %>
