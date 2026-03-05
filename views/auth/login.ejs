@@ -1,0 +1,9 @@
+<%- include('../partials/header', { title: 'Login' }) %>
+<form method="post" class="card card-body bg-black border-secondary mx-auto" style="max-width:420px">
+  <h3>Login</h3>
+  <input class="form-control mb-2" name="email" type="email" placeholder="Email" required />
+  <input class="form-control mb-2" name="password" type="password" placeholder="Password" required />
+  <button class="btn btn-primary">Login</button>
+  <a class="mt-3 small" href="/forgot-password">Forgot password?</a>
+</form>
+<%- include('../partials/footer') %>

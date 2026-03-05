@@ -1,0 +1,27 @@
+{
+  "name": "smm-panel",
+  "version": "1.0.0",
+  "description": "SMM panel with external provider API integration",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "check": "node --check src/server.js && node --check src/jobs/updateOrderStatuses.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "bcryptjs": "^2.4.3",
+    "connect-session-sequelize": "^7.1.7",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^7.4.1",
+    "express-session": "^1.18.1",
+    "express-validator": "^7.2.0",
+    "helmet": "^8.0.0",
+    "method-override": "^3.0.0",
+    "mysql2": "^3.11.3",
+    "nanoid": "^5.0.8"
+  }
+}

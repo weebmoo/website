@@ -1,0 +1,11 @@
+<%- include('../partials/header', { title: 'Register' }) %>
+<form method="post" class="card card-body bg-black border-secondary mx-auto" style="max-width:460px">
+  <h3>Create Account</h3>
+  <input class="form-control mb-2" name="name" placeholder="Full Name" required />
+  <input class="form-control mb-2" name="email" type="email" placeholder="Email" required />
+  <input class="form-control mb-2" name="password" type="password" placeholder="Password" required />
+  <label class="small text-secondary"><%= captcha %></label>
+  <input class="form-control mb-2" name="captcha" placeholder="Captcha answer" required />
+  <button class="btn btn-primary">Register</button>
+</form>
+<%- include('../partials/footer') %>

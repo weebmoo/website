@@ -1,0 +1,9 @@
+<%- include('../partials/header', { title: 'Manage Users' }) %>
+<div class="card bg-black border-secondary"><div class="card-body">
+<h4>Users</h4>
+<table class="table table-dark table-sm"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Balance</th><th>Adjust</th></tr></thead><tbody>
+<% users.forEach(u => { %>
+<tr><td><%= u.id %></td><td><%= u.name %></td><td><%= u.email %></td><td><%= u.role %></td><td>$<%= u.balance %></td><td><form method="post" action="/admin/users/<%= u.id %>/balance" class="d-flex"><input name="amount" class="form-control form-control-sm me-1" placeholder="+/-" /><button class="btn btn-sm btn-primary">Save</button></form></td></tr>
+<% }) %>
+</tbody></table></div></div>
+<%- include('../partials/footer') %>
